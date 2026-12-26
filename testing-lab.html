@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ashish fill · Testing Lab</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #163b38;
+        background: #f5f8f7;
+      }
+      body {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 24px;
+      }
+      h1 {
+        letter-spacing: -1px;
+      }
+      a {
+        color: #17695f;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button {
+        border: 1px solid #b9d8d1;
+        border-radius: 24px;
+        padding: 10px 18px;
+        background: #fff;
+        color: #164e45;
+        cursor: pointer;
+        margin: 4px;
+      }
+      button.primary {
+        background: #17695f;
+        color: white;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      nav a {
+        background: #fff;
+        border-radius: 16px;
+        padding: 10px;
+      }
+      section {
+        margin-top: 24px;
+        background: white;
+        border: 1px solid #e0e9e6;
+        border-radius: 24px;
+        padding: 24px;
+      }
+      label {
+        display: block;
+        margin: 16px 0;
+      }
+      input:not([type="radio"]):not([type="checkbox"]),
+      select,
+      textarea {
+        display: block;
+        padding: 12px;
+        border: 1px solid #c9d8d4;
+        border-radius: 12px;
+        max-width: 100%;
+        width: calc(100% - 26px);
+      }
+      fieldset {
+        border: 1px solid #dbe8e3;
+        border-radius: 14px;
+        margin: 16px 0;
+      }
+      table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 100%;
+        text-align: left;
+      }
+      td,
+      th {
+        padding: 12px;
+        border-bottom: 1px solid #e0e9e6;
+        overflow-wrap: anywhere;
+      }
+      #results {
+        overflow-x: auto;
+      }
+      td,
+      th {
+        vertical-align: top;
+        white-space: pre-wrap;
+      }
+      small {
+        display: block;
+        color: #5e7974;
+      }
+      .PASS {
+        color: #17695f;
+      }
+      .FAIL {
+        color: #a52d2d;
+      }
+      .NOT-FILLED {
+        color: #976114;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/">ashish fill.</a>
+      <h1>Testing Lab</h1>
+      <p>Real HTTP forms · no ads · never automatically submitted.</p>
+    </header>
+    <nav id="test-nav"></nav>
+    <section data-ashish-fill-ignore>
+      <h2>Expected answers</h2>
+      <p>
+        Choose expectations before validating. This does not fill the form or change your saved
+        profile.
+      </p>
+      <button id="fixture">Use dummy expectations</button
+      ><button id="saved">Use saved profile as expected</button
+      ><label
+        >Expected answers JSON (profile keys or exact unknown-question labels)<textarea
+          id="expected"
+          rows="3"
+          placeholder='{"fullName":"Your expected name"}'
+        ></textarea></label
+      ><button id="apply">Apply expectations JSON</button>
+      <p id="expectation-status" role="status">No expectations configured.</p>
+      <label>Expected resume filename<input id="filename" placeholder="resume.pdf" /></label>
+    </section>
+    <section>
+      <h2 id="form-title"></h2>
+      <form id="test-form"></form>
+      <button id="open">Open Test Form</button
+      ><button id="validate" class="primary">Validate Results</button
+      ><button id="reset">Reset Form</button><button id="errors">View Errors</button>
+      <p id="validation-status" role="status">Not validated yet.</p>
+      <div id="results"></div>
+      <div id="error-list" hidden></div>
+    </section>
+    <script src="/testing-lab.js"></script>
+  </body>
+</html>
